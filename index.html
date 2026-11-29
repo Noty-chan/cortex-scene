@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18191a">
+  <title>Трекер сцены · Cortex</title>
+  <link rel="stylesheet" href="suite.css"><link rel="stylesheet" href="tools.css">
+  <script src="suite.js" defer></script><script src="scene.js" defer></script>
+</head>
+<body>
+<header class="suite-bar" data-suite-nav="cortex-scene"></header>
+<main class="wrap">
+  <section class="hero"><div><p class="eyebrow">КУЗНИЦА CORTEX</p><h1>Сцена<span>.</span></h1><p>Участники, порядок ходов и последствия бросков в одном месте.</p></div><div class="emblem" aria-hidden="true">◈</div></section>
+  <div class="stack">
+    <section class="panel subpanels">
+      <div class="stack"><label class="field">Название сцены<input id="scene-name" maxlength="120" placeholder="Например, Ночь в Борго"></label><label class="field">Заметки<textarea id="scene-notes" rows="3" maxlength="8000" placeholder="Ставки, обстановка или что произойдёт дальше…"></textarea></label></div>
+      <div class="stack"><div class="row between"><h2>Порядок действий</h2><span id="scene-round" class="metric"></span></div><p id="turn-description" aria-live="polite"></p><div class="row"><button id="next-turn" class="primary" type="button">Завершить ход</button><button id="reset-scene" type="button">Новая сцена</button></div><p class="hint">Нажми «Назначить ход» у того, кто должен действовать следующим.</p></div>
+    </section>
+    <section class="panel stack" id="incoming" hidden>
+      <div class="row between"><h2 id="incoming-title">Эффект броска</h2><button id="dismiss-effect" type="button">Убрать</button></div>
+      <div class="subpanels"><label class="field">Кому записать<select id="effect-target"></select></label><label class="field">Название последствия<input id="effect-label" maxlength="100" placeholder="Например, Ранение"></label></div>
+      <div class="row"><button class="primary" id="apply-effect" type="button">Записать эффект</button></div>
+    </section>
+    <section class="panel stack" aria-labelledby="people-title">
+      <div class="row between"><h2 id="people-title">Участники</h2><div class="row"><button id="add-person" type="button">＋ Участник</button><a class="button" href="../cortex-sheet/">Выбрать из листов</a></div></div>
+      <div id="participants" class="participants"></div>
+    </section>
+    <section class="panel stack" aria-labelledby="conditions-title">
+      <div class="row between"><h2 id="conditions-title">Общие черты сцены</h2><button id="add-condition" type="button">＋ Черта сцены</button></div>
+      <div id="scene-conditions" class="conditions"></div>
+    </section>
+  </div>
+  <footer id="scene-status" class="text-status" role="status">Активная сцена хранится в этом браузере.</footer>
+</main>
+</body></html>
